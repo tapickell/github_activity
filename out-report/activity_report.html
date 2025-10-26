@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>GitHub Activity Report</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; margin: 24px; }
+    h1,h2 { margin: 0 0 8px 0; }
+    .card { border:1px solid #e5e7eb; border-radius:12px; padding:16px; margin:16px 0; box-shadow:0 1px 2px rgba(0,0,0,0.04); }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(320px,1fr)); gap:16px; }
+    .metric { font-size: 28px; font-weight:600; }
+    .muted { color:#6b7280; font-size: 13px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; }
+    th { background: #f8fafc; }
+  </style>
+</head>
+<body>
+  <h1>GitHub Activity Report</h1>
+  <p class="muted">Generated 2025-09-29</p>
+
+  <div class="grid">
+    <div class="card"><div class="metric">151</div><div class="muted">Commits (sum across repos)</div></div>
+    <div class="card"><div class="metric">122</div><div class="muted">Pull Requests created</div></div>
+    <div class="card"><div class="metric">73</div><div class="muted">Pull Request reviews</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Weekly Trends</h2>
+    <div class="grid">
+      <div><img src="charts/prs_per_week.png" alt="prs_per_week.png" style="max-width:100%;height:auto;"></div>
+      <div><img src="charts/reviews_per_week.png" alt="reviews_per_week.png" style="max-width:100%;height:auto;"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Top Repositories</h2>
+    <div class="grid">
+      <div>
+        <h3>By Pull Requests</h3>
+        <img src="charts/top_repos_prs.png" alt="top_repos_prs.png" style="max-width:100%;height:auto;">
+      </div>
+      <div>
+        <h3>By Reviews</h3>
+        <img src="charts/top_repos_reviews.png" alt="top_repos_reviews.png" style="max-width:100%;height:auto;">
+      </div>
+      <div>
+        <h3>By Commits</h3>
+        <img src="charts/top_repos_commits.png" alt="top_repos_commits.png" style="max-width:100%;height:auto;">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>How to Export to PDF</h2>
+    <p>Open this HTML in your browser and use <strong>Print → Save as PDF</strong> for a clean PDF snapshot.</p>
+  </div>
+</body>
+</html>

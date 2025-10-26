@@ -1,0 +1,110 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Contributor Activity Report — Hatch1fy/hatch-elixir</title>
+  <style>
+    body { font-family: system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; margin: 24px; }
+    h1,h2,h3 { margin: 0 0 10px 0; }
+    .card { border:1px solid #e5e7eb; border-radius:12px; padding:16px; box-shadow:0 1px 2px rgba(0,0,0,0.04); }
+    .muted { color:#6b7280; font-size:13px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align:left; padding:8px; border-bottom:1px solid #eee; }
+    th { background:#f8fafc; cursor:pointer; }
+    .table-scroll { max-height: 900px; overflow-y: auto; border:1px solid #e5e7eb; border-radius:10px; }
+    .lb img { width: 100%; height: auto; }
+    .header-flex { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .header-img { flex: 0 0 330px; display: flex; justify-content: center; align-items: center; }
+    .header-img img { height: 200px; border-radius: 16px; border: 1px solid #e5e7eb; box-shadow: 0 2px 6px rgba(0,0,0,0.1); object-fit: contain; }
+  </style>
+  <script>
+    function sortDesc(colIndex, numeric) {
+      var table = document.getElementById('top-contribs');
+      var rows = Array.from(table.tBodies[0].rows);
+      rows.sort(function(a, b) {
+        var A = a.cells[colIndex].innerText.trim();
+        var B = b.cells[colIndex].innerText.trim();
+        if (numeric) { A = parseFloat(A) || 0; B = parseFloat(B) || 0; }
+        if (A < B) return 1; if (A > B) return -1; return 0;
+      });
+      var tbody = table.tBodies[0]; tbody.innerHTML = ''; rows.forEach(r => tbody.appendChild(r));
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      var defaultCol = 1; var defaultNumeric = true; sortDesc(defaultCol, defaultNumeric);
+    });
+  </script>
+</head>
+<body>
+  <h1>Contributor Activity Report — Hatch1fy/hatch-elixir</h1>
+  <p class="muted">Generated 2025-09-29</p>
+
+  <div class="card header-flex">
+    <div class="header-text">
+      <h2>Todd Pickell Contributions</h2>
+      <p><strong>tapickell</strong> is ranked <strong>#1</strong> for Hatch1fy/hatch-elixir.</p>
+      <p><strong>Totals:</strong> PRs 110 • Reviews 182 • Commits 113</p>
+      <p class="muted" style="width: 500px; margin-top: 8px; font-size: 14px;">
+        Throughout his time at Hatch, Todd has led contributions with consistent pull requests, code reviews,
+        and commits — ensuring steady progress, collaboration, and technical expertise across the project.
+      </p>
+    </div>
+    <div class="header-img"><img src="assets/header.png" alt="Header image"></div>
+  </div>
+
+  <div class="card">
+    <h2>Leaderboards</h2>
+    <div class="lb"><h3>Pull Requests</h3><img src="charts/leaderboard_prs.png" alt="leaderboard_prs.png" style="max-width:100%;height:auto;"></div>
+    <div class="lb" style="margin-top:12px;"><h3>Reviews</h3><img src="charts/leaderboard_reviews.png" alt="leaderboard_reviews.png" style="max-width:100%;height:auto;"></div>
+    <div class="lb" style="margin-top:12px;"><h3>Commits</h3><img src="charts/leaderboard_commits.png" alt="leaderboard_commits.png" style="max-width:100%;height:auto;"></div>
+  </div>
+
+  <div class="card">
+    <h2>Top Contributors (click headers to sort high → low)</h2>
+    <div class="table-scroll">
+      <table id="top-contribs">
+        <thead><tr><th onclick="sortDesc(0, false)">login</th><th onclick="sortDesc(1, true)">total_prs</th><th onclick="sortDesc(2, true)">total_reviews</th><th onclick="sortDesc(3, true)">total_commits</th></tr></thead>
+        <tbody>
+          <tr><td>tapickell ★</td><td>110</td><td>182</td><td>113</td></tr>
+<tr><td>3141618</td><td>89</td><td>179</td><td>73</td></tr>
+<tr><td>luislhsc</td><td>69</td><td>439</td><td>95</td></tr>
+<tr><td>viniLataro</td><td>67</td><td>162</td><td>66</td></tr>
+<tr><td>fmmatheus</td><td>53</td><td>75</td><td>51</td></tr>
+<tr><td>bhatch1234</td><td>47</td><td>137</td><td>39</td></tr>
+<tr><td>kameronperkins</td><td>44</td><td>143</td><td>37</td></tr>
+<tr><td>harisjlatif</td><td>33</td><td>225</td><td>31</td></tr>
+<tr><td>dkarten</td><td>32</td><td>124</td><td>28</td></tr>
+<tr><td>danpassoss</td><td>30</td><td>65</td><td>30</td></tr>
+<tr><td>boggsboggs</td><td>26</td><td>91</td><td>24</td></tr>
+<tr><td>kdabiedeen</td><td>24</td><td>92</td><td>18</td></tr>
+<tr><td>kcbar</td><td>18</td><td>15</td><td>19</td></tr>
+<tr><td>marciotoze</td><td>17</td><td>24</td><td>15</td></tr>
+<tr><td>basmoura</td><td>15</td><td>13</td><td>13</td></tr>
+<tr><td>MelizzaP</td><td>14</td><td>170</td><td>14</td></tr>
+<tr><td>pgr-nascimento</td><td>11</td><td>58</td><td>13</td></tr>
+<tr><td>BernardoABC</td><td>11</td><td>10</td><td>13</td></tr>
+<tr><td>MarcusSky</td><td>10</td><td>34</td><td>12</td></tr>
+<tr><td>t-meredith</td><td>8</td><td>6</td><td>8</td></tr>
+<tr><td>alexnaspo</td><td>6</td><td>22</td><td>2</td></tr>
+<tr><td>cphillipshatch</td><td>5</td><td>65</td><td>6</td></tr>
+<tr><td>elciusferreira</td><td>5</td><td>9</td><td>5</td></tr>
+<tr><td>dgrosenblatt</td><td>5</td><td>3</td><td>8</td></tr>
+<tr><td>eliasousa</td><td>3</td><td>24</td><td>3</td></tr>
+<tr><td>johnpena</td><td>3</td><td>20</td><td>4</td></tr>
+<tr><td>bmilby</td><td>3</td><td>20</td><td>3</td></tr>
+<tr><td>tylerhc</td><td>3</td><td>15</td><td>2</td></tr>
+<tr><td>bbassett</td><td>2</td><td>26</td><td>3</td></tr>
+<tr><td>douglastenn</td><td>2</td><td>9</td><td>4</td></tr>
+<tr><td>dantaya</td><td>1</td><td>2</td><td>1</td></tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Activity Over Time</h2>
+    <div class="lb"><h3>Pull Requests per Week</h3><img src="charts/prs_per_week.png" alt="PRS per week" style="max-width:100%;height:auto;"></div>
+    <div class="lb" style="margin-top:12px;"><h3>Reviews Per Week</h3><img src="charts/reviews_per_week.png" alt="Reviews per week" style="max-width:100%;height:auto;"></div>
+  </div>
+</body>
+</html>

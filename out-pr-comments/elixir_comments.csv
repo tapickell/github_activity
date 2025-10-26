@@ -1,0 +1,278 @@
+repository,pr_number,pr_title,pr_author_login,comment_type,comment_id,in_reply_to_id,comment_url,created_at,updated_at,author_login,body,responses_count,responses_authors,first_response_at,first_response_author
+Hatch1fy/hatch-elixir,4598,HAS-1960: Addresses new relic error for undefined chatbot_id,3141618,issue,2752547646,,https://github.com/Hatch1fy/hatch-elixir/pull/4598#issuecomment-2752547646,2025-03-25T21:05:32+00:00,2025-03-25T21:05:32+00:00,tapickell,"> shouldn't we fix it on the frontend? I think the frontend will keep retrying it forever. I sent to Todd the potential point of failure
+
+@thiagogsr Yes we definitely want a FE change in for this.
+No reason the BE should not guard against this as well.",4,3141618;thiagogsr,2025-03-25T21:29:58+00:00,3141618
+Hatch1fy/hatch-elixir,4598,HAS-1960: Addresses new relic error for undefined chatbot_id,3141618,issue,2761636728,,https://github.com/Hatch1fy/hatch-elixir/pull/4598#issuecomment-2761636728,2025-03-28T15:04:58+00:00,2025-03-28T15:04:58+00:00,tapickell,"> > [Hatch1fy/hatch-web-client#3986](https://github.com/Hatch1fy/hatch-web-client/pull/3986)
+> 
+> Won't it cause issues depending on how the useChat is called? JS has it's own lifecycle, so it might be called before the `chatbot_id` is assigned then it's called again with the `chatbot_id`. I'd rather return null instead of throw an error. I assume it was tested.
+
+@thiagogsr The bug was that it was called before chatbot_id is assigned.
+We got a channel join with chatbot_id undefined on the BE that breaks things.
+We should not be chasing nulls between the FE and BE codebases.",1,thiagogsr,2025-03-28T15:07:58+00:00,thiagogsr
+Hatch1fy/hatch-elixir,4764,WORK-646: Insert transcriptions as conversation_items under assistant_conversation,danpassoss,issue,2890767860,,https://github.com/Hatch1fy/hatch-elixir/pull/4764#issuecomment-2890767860,2025-05-19T12:07:00+00:00,2025-05-19T12:07:00+00:00,tapickell,"> @Hatch1fy/hatch-assistant-backend do you guys know if I need to make any other changes to avoid breaking anything and to support the new transcription conversation item type
+
+@danpassoss This is perfect and does not break anything 🚢 
+Thank you for the help with this.",0,,,
+Hatch1fy/hatch-elixir,4408,HAS-1590 - Doesn't try to create embedding for items without content,thiagogsr,review,1951477812,,https://github.com/Hatch1fy/hatch-elixir/pull/4408#discussion_r1951477812,2025-02-11T19:32:31+00:00,2025-02-11T19:32:32+00:00,tapickell,"Nice work replacing the {:error, any()} 👍 ",2,thiagogsr,2025-02-11T20:30:15+00:00,thiagogsr
+Hatch1fy/hatch-elixir,4408,HAS-1590 - Doesn't try to create embedding for items without content,thiagogsr,review,1951492495,,https://github.com/Hatch1fy/hatch-elixir/pull/4408#discussion_r1951492495,2025-02-11T19:43:52+00:00,2025-02-11T19:43:52+00:00,tapickell,A single clause `with` statement should be rewritten as a `case` statement.,2,thiagogsr,2025-02-11T20:30:15+00:00,thiagogsr
+Hatch1fy/hatch-elixir,4408,HAS-1590 - Doesn't try to create embedding for items without content,thiagogsr,review,1951498722,,https://github.com/Hatch1fy/hatch-elixir/pull/4408#discussion_r1951498722,2025-02-11T19:48:55+00:00,2025-02-11T19:48:55+00:00,tapickell,👍 ,2,thiagogsr,2025-02-11T20:30:15+00:00,thiagogsr
+Hatch1fy/hatch-elixir,4408,HAS-1590 - Doesn't try to create embedding for items without content,thiagogsr,review,1951547181,1951316749,https://github.com/Hatch1fy/hatch-elixir/pull/4408#discussion_r1951547181,2025-02-11T20:24:59+00:00,2025-02-11T20:24:59+00:00,tapickell,"I am curious about this change.
+I believe this function is called by `Jobs.Automations.EnhanceInboundMessages.perform/1` which is an Oban Pro Worker.
+```
+Each [perform/1](https://hexdocs.pm/oban/2.18.3/Oban.Worker.html#c:perform/1) function should return :ok or a success tuple. When the return is an error tuple, an uncaught exception or a throw then the error is recorded and the job may be retried if there are any attempts remaining.
+```
+So what will returning `{:cont, _} || {:halt, _}` do here?",2,thiagogsr,2025-02-11T20:30:15+00:00,thiagogsr
+Hatch1fy/hatch-elixir,4615,HAS-1969: Show all bots in embedded assistant dropdown,3141618,review,2018873300,,https://github.com/Hatch1fy/hatch-elixir/pull/4615#discussion_r2018873300,2025-03-28T15:18:28+00:00,2025-03-28T15:18:29+00:00,tapickell,"```suggestion
+  def get_list_chatbots_params(organization_id, use_interactions_engine \\ nil)
+  
+  def get_list_chatbots_params(organization_id, nil) do
+    use_interactions_engine = Application.get_env(:hatch, :use_interactions_engine, true)
+    get_list_chatbots_params(organization_id, use_interactions_engine)
+  end
+  
+  def get_list_chatbots_params(organization_id, true) do
+    [organization_id: organization_id, engine: :interactions]
+  end
+  
+  def get_list_chatbots_params(organization_id, false) do
+    [organization_id: organization_id]
+  end
+```",0,,,
+Hatch1fy/hatch-elixir,4615,HAS-1969: Show all bots in embedded assistant dropdown,3141618,review,2018874278,2018873300,https://github.com/Hatch1fy/hatch-elixir/pull/4615#discussion_r2018874278,2025-03-28T15:19:04+00:00,2025-03-28T15:19:05+00:00,tapickell,"[Non-Blocking/Suggestion]
+We could clean up the if's with pattern matching here.",0,,,
+Hatch1fy/hatch-elixir,4632,WORK-527: Add new conversation summary update event,danpassoss,review,2031994429,2031988061,https://github.com/Hatch1fy/hatch-elixir/pull/4632#discussion_r2031994429,2025-04-07T20:53:55+00:00,2025-04-07T20:53:56+00:00,tapickell,"Mike has a good callout here.
+A case statement would be a better option.
+```suggestion
+      rule =
+        case {current_log.llm_parsed[""signal""],interaction.discard_rule_enabled, interaction.bailout_rule_enabled} do
+           {""discard"", true, _} -> interaction.discard_rule
+          {""bailout"", _, true} -> interaction.bailout_rule
+          _ -> nil
+        end
+```",1,danpassoss,2025-04-07T21:07:36+00:00,danpassoss
+Hatch1fy/hatch-elixir,4632,WORK-527: Add new conversation summary update event,danpassoss,review,2032000671,2031988061,https://github.com/Hatch1fy/hatch-elixir/pull/4632#discussion_r2032000671,2025-04-07T20:58:39+00:00,2025-04-07T20:58:39+00:00,tapickell,"Just a suggestion for refactor, feel free to work it differently.",1,danpassoss,2025-04-07T21:07:36+00:00,danpassoss
+Hatch1fy/hatch-elixir,4664,HAS-2002: Validation step for create_service_titan_appointment,3141618,review,2038258665,,https://github.com/Hatch1fy/hatch-elixir/pull/4664#discussion_r2038258665,2025-04-10T20:21:01+00:00,2025-04-10T20:21:02+00:00,tapickell,👍 ,0,,,
+Hatch1fy/hatch-elixir,4670,HAS-1992: Add Abandoned Call Settings Fields,viniLataro,review,2039602562,2039556253,https://github.com/Hatch1fy/hatch-elixir/pull/4670#discussion_r2039602562,2025-04-11T13:49:38+00:00,2025-04-11T13:49:38+00:00,tapickell,We should change this here.,2,viniLataro,2025-04-11T14:02:39+00:00,viniLataro
+Hatch1fy/hatch-elixir,4670,HAS-1992: Add Abandoned Call Settings Fields,viniLataro,review,2039617535,2039560449,https://github.com/Hatch1fy/hatch-elixir/pull/4670#discussion_r2039617535,2025-04-11T13:58:25+00:00,2025-04-11T13:58:25+00:00,tapickell,"ignore this, it is due to using Ecto.Enum ",2,viniLataro,2025-04-11T14:02:39+00:00,viniLataro
+Hatch1fy/hatch-elixir,4670,HAS-1992: Add Abandoned Call Settings Fields,viniLataro,review,2039618086,2039561245,https://github.com/Hatch1fy/hatch-elixir/pull/4670#discussion_r2039618086,2025-04-11T13:58:44+00:00,2025-04-11T13:58:45+00:00,tapickell,This is correct,2,viniLataro,2025-04-11T14:02:39+00:00,viniLataro
+Hatch1fy/hatch-elixir,4670,HAS-1992: Add Abandoned Call Settings Fields,viniLataro,review,2039619638,2039557836,https://github.com/Hatch1fy/hatch-elixir/pull/4670#discussion_r2039619638,2025-04-11T13:59:35+00:00,2025-04-11T13:59:35+00:00,tapickell,"This should be addressed, we want to be consistent with the field named.",2,viniLataro,2025-04-11T14:02:39+00:00,viniLataro
+Hatch1fy/hatch-elixir,4670,HAS-1992: Add Abandoned Call Settings Fields,viniLataro,review,2039625781,,https://github.com/Hatch1fy/hatch-elixir/pull/4670#discussion_r2039625781,2025-04-11T14:03:11+00:00,2025-04-11T14:04:03+00:00,tapickell,"Can we add a unit test for this public function in `test/hatch/automations/assistant/repositories/chatbot_test.exs`
+🙏 ",1,viniLataro,2025-04-11T14:07:16+00:00,viniLataro
+Hatch1fy/hatch-elixir,4690,HAS-2071: Add Endpoint To Handle Abandoned Calls From Voice Agent,viniLataro,review,2047327149,,https://github.com/Hatch1fy/hatch-elixir/pull/4690#discussion_r2047327149,2025-04-16T16:38:13+00:00,2025-04-16T16:38:13+00:00,tapickell,"I know this is not a change in this PR but
+we would want to prefer using the UseCase over the Repository for this call
+```
+Hatch.Automations.Assistant.UseCases.GetLatestAssistantConversation
+```",3,danpassoss;viniLataro,2025-04-16T17:22:26+00:00,danpassoss
+Hatch1fy/hatch-elixir,4690,HAS-2071: Add Endpoint To Handle Abandoned Calls From Voice Agent,viniLataro,review,2047335622,,https://github.com/Hatch1fy/hatch-elixir/pull/4690#discussion_r2047335622,2025-04-16T16:43:52+00:00,2025-04-16T16:43:52+00:00,tapickell,"We should prefer to call the UseCase when within a different UseCase
+```
+Hatch.Messaging.UseCases.Conversation.GetConversationsByID
+```",3,danpassoss;viniLataro,2025-04-16T17:22:26+00:00,danpassoss
+Hatch1fy/hatch-elixir,4707,HAS-2041: Fix Error When Loading Voice List,viniLataro,review,2056627482,,https://github.com/Hatch1fy/hatch-elixir/pull/4707#discussion_r2056627482,2025-04-23T18:00:28+00:00,2025-04-23T18:00:29+00:00,tapickell,"```suggestion
+  defp get_voice_with_retry(voice_id, attempts_left \\ 3, delay \\ 100)
+```",6,3141618;viniLataro,2025-04-23T19:14:45+00:00,3141618
+Hatch1fy/hatch-elixir,4707,HAS-2041: Fix Error When Loading Voice List,viniLataro,review,2056627617,,https://github.com/Hatch1fy/hatch-elixir/pull/4707#discussion_r2056627617,2025-04-23T18:00:34+00:00,2025-04-23T18:00:35+00:00,tapickell,"```suggestion
+  defp get_voice_with_retry(_voice_id, 0, _delay) do
+```",6,3141618;viniLataro,2025-04-23T19:14:45+00:00,3141618
+Hatch1fy/hatch-elixir,4707,HAS-2041: Fix Error When Loading Voice List,viniLataro,review,2056627694,,https://github.com/Hatch1fy/hatch-elixir/pull/4707#discussion_r2056627694,2025-04-23T18:00:38+00:00,2025-04-23T18:00:39+00:00,tapickell,"```suggestion
+  defp get_voice_with_retry(voice_id, attempts_left, delay) do
+```",6,3141618;viniLataro,2025-04-23T19:14:45+00:00,3141618
+Hatch1fy/hatch-elixir,4707,HAS-2041: Fix Error When Loading Voice List,viniLataro,review,2056627807,,https://github.com/Hatch1fy/hatch-elixir/pull/4707#discussion_r2056627807,2025-04-23T18:00:42+00:00,2025-04-23T18:00:42+00:00,tapickell,"```suggestion
+        width = delay <<< 1
+        delay = delay + :rand.uniform(width + 1) -1
+        Process.sleep(delay)
+```",6,3141618;viniLataro,2025-04-23T19:14:45+00:00,3141618
+Hatch1fy/hatch-elixir,4707,HAS-2041: Fix Error When Loading Voice List,viniLataro,review,2056627970,,https://github.com/Hatch1fy/hatch-elixir/pull/4707#discussion_r2056627970,2025-04-23T18:00:48+00:00,2025-04-23T18:00:49+00:00,tapickell,"```suggestion
+        get_voice_with_retry(voice_id, attempts_left - 1, delay)
+```",6,3141618;viniLataro,2025-04-23T19:14:45+00:00,3141618
+Hatch1fy/hatch-elixir,4707,HAS-2041: Fix Error When Loading Voice List,viniLataro,review,2056633027,2056627482,https://github.com/Hatch1fy/hatch-elixir/pull/4707#discussion_r2056633027,2025-04-23T18:04:35+00:00,2025-04-23T18:04:36+00:00,tapickell,"Here is a simple way to add exponential backoff with jitter.
+
+Chooses a delay uniformly from `[0.5 * Time, 1.5 * Time]' as recommended in:
+Sally Floyd and Van Jacobson, The Synchronization of Periodic Routing Messages,
+April 1994 IEEE/ACM Transactions on Networking.
+http://ee.lbl.gov/papers/sync_94.pdf
+
+The same pattern could be applied to the elevenlabs voices",6,3141618;viniLataro,2025-04-23T19:14:45+00:00,3141618
+Hatch1fy/hatch-elixir,4707,HAS-2041: Fix Error When Loading Voice List,viniLataro,review,2056638822,2056627482,https://github.com/Hatch1fy/hatch-elixir/pull/4707#discussion_r2056638822,2025-04-23T18:08:47+00:00,2025-04-23T18:08:48+00:00,tapickell,"You will also need to add this line towards the top of the module
+```
+use Bitwise
+```",6,3141618;viniLataro,2025-04-23T19:14:45+00:00,3141618
+Hatch1fy/hatch-elixir,4707,HAS-2041: Fix Error When Loading Voice List,viniLataro,review,2056788700,2056738290,https://github.com/Hatch1fy/hatch-elixir/pull/4707#discussion_r2056788700,2025-04-23T19:55:35+00:00,2025-04-23T19:55:35+00:00,tapickell,"We could maybe put this shared functionality into something like
+```
+Hatch.Automations.Assistant.UseCases.Voices.Helpers.with_retry(&ElevenLabs.get_voice/1)
+```",4,3141618;viniLataro,2025-04-23T21:20:28+00:00,3141618
+Hatch1fy/hatch-elixir,4707,HAS-2041: Fix Error When Loading Voice List,viniLataro,review,2057201396,,https://github.com/Hatch1fy/hatch-elixir/pull/4707#discussion_r2057201396,2025-04-24T01:48:34+00:00,2025-04-24T01:49:16+00:00,tapickell,"![image](https://github.com/user-attachments/assets/e95a4fd7-cc50-45c4-98e6-fb2ab48b3191)
+",0,,,
+Hatch1fy/hatch-elixir,4809,HAS-2201: Delete Custom Voice Endpoint,viniLataro,review,2114350958,,https://github.com/Hatch1fy/hatch-elixir/pull/4809#discussion_r2114350958,2025-05-29T16:45:28+00:00,2025-05-29T16:45:28+00:00,tapickell,"![Screenshot 2025-05-29 at 11 45 05 AM](https://github.com/user-attachments/assets/931c4594-18a2-4dca-b69e-9d962587e82a)
+Nice implementation of this.",0,,,
+Hatch1fy/hatch-elixir,4838,INS-2285: check for nil value in sandbox messages,t-meredith,review,2127314472,,https://github.com/Hatch1fy/hatch-elixir/pull/4838#discussion_r2127314472,2025-06-04T19:43:08+00:00,2025-06-04T19:43:08+00:00,tapickell,"With the to_string above you don't need this extra nil check.
+
+```
+iex(3)> content = ""stuff""
+""stuff""
+iex(4)> String.trim(to_string(content))
+""stuff""
+iex(5)> content = nil
+nil
+iex(6)> String.trim(to_string(content))
+""""
+```",2,t-meredith,2025-06-05T14:01:49+00:00,t-meredith
+Hatch1fy/hatch-elixir,4838,INS-2285: check for nil value in sandbox messages,t-meredith,review,2127316473,,https://github.com/Hatch1fy/hatch-elixir/pull/4838#discussion_r2127316473,2025-06-04T19:43:54+00:00,2025-06-04T19:43:55+00:00,tapickell,"```suggestion
+       trimmed_content == """" ->
+```",2,t-meredith,2025-06-05T14:01:49+00:00,t-meredith
+Hatch1fy/hatch-elixir,4826,Duplicating Chatbots & Commands,3141618,review,2127338019,,https://github.com/Hatch1fy/hatch-elixir/pull/4826#discussion_r2127338019,2025-06-04T19:58:03+00:00,2025-06-04T19:58:04+00:00,tapickell,"```suggestion
+  def validate_duplication(%Schemas.Chatbot{} = source) do
+    span do
+      HatchTracing.set_attributes(""validation"", %{
+        source_chatbot_id: source.id,
+        target_workspace_id: nil
+      })
+
+      source = Hatch.Repo.preload(source, [:calendar_integration, :function_specs, :source_fields, :dictionary])
+
+      validation_results = build_same_workspace_validation_results(source)
+      {:ok, validation_results}
+    end
+  end
+  
+  def validate_duplication(%Schemas.Chatbot{} = source, target_workspace_id) do
+    span do
+      HatchTracing.set_attributes(""validation"", %{
+        source_chatbot_id: source.id,
+        target_workspace_id: target_workspace_id
+      })
+
+      source = Hatch.Repo.preload(source, [:calendar_integration, :function_specs, :source_fields, :dictionary])
+      validate_cross_workspace_duplication(source, target_workspace_id)
+    end
+  end
+```
+
+Just an idea to try to avoid nil checks and if else when possible.",1,3141618,2025-06-05T03:58:12+00:00,3141618
+Hatch1fy/hatch-elixir,4826,Duplicating Chatbots & Commands,3141618,review,2127338835,,https://github.com/Hatch1fy/hatch-elixir/pull/4826#discussion_r2127338835,2025-06-04T19:58:34+00:00,2025-06-04T19:58:34+00:00,tapickell,"is source.workspace_id alway not_nil?
+",1,3141618,2025-06-05T03:58:12+00:00,3141618
+Hatch1fy/hatch-elixir,4826,Duplicating Chatbots & Commands,3141618,review,2127362742,,https://github.com/Hatch1fy/hatch-elixir/pull/4826#discussion_r2127362742,2025-06-04T20:12:38+00:00,2025-06-04T20:12:39+00:00,tapickell,"```suggestion   
+    configuration_items = configuration_items
+    |> add_calendar_item(source.calendar_integration)
+    |> add_source_fields_item(source.source_fields)
+    |> add_voice_settings(source.voice_settings)
+    |> add_dictionary_item(source.dictionary)
+    |> add_abandoned_call_settings(source.abandoned_call_settings, source.workspace_id)
+
+    %{
+      valid: true,
+      warnings: [],
+      errors: [],
+      configuration_items: configuration_items
+    }
+  end
+  
+  # Add calendar integration if present
+  defp add_calendar_item(configuration_items, nil), do: configuration_items
+  defp add_calendar_item(configuration_items, calendar_integration) do
+    configuration_items ++ [build_calendar_item(calendar_integration, true, nil)]
+  end
+  
+  # Add source fields (customer data) if present
+  defp add_srouce_fields_item(configuation_items, []), do: configuration_items
+  defp add_source_fields_item(configuation_items, source_fields) do
+    configuration_items ++ [build_source_fields_item(source_fields, true, nil)]
+  end
+  
+  # Add voice settings if present
+  defp add_voice_settings(configuation_items, nil), do: configuration_items
+  defp add_voice_settings(configuration_items, voice_settings) do
+    configuration_items ++ [build_voice_settings_item(voice_settings, true, nil)]
+  end
+  
+  # Add dictionary
+  defp add_dictionary_item(configuration_items, nil), do: configuration_items
+  defp add_dictionary_item(configuration_items, dictionary) do
+    configuration_items ++ [build_dictionary_item(dictionary, true, nil)]
+  end
+  
+  # Add spam call filter if present
+  defp add_abandoned_call_settings(configuration_items, nil), do: configuration_items
+  defp add_abandoned_call_settings(configuration_items, abandoned_call_settings, workspace_id) do
+    configuration_items ++ [build_spam_call_filter_item(abandoned_call_settings, workspace_id, workspace_id)]
+  end
+```",1,3141618,2025-06-05T03:58:12+00:00,3141618
+Hatch1fy/hatch-elixir,4826,Duplicating Chatbots & Commands,3141618,review,2127364082,,https://github.com/Hatch1fy/hatch-elixir/pull/4826#discussion_r2127364082,2025-06-04T20:13:35+00:00,2025-06-04T20:13:35+00:00,tapickell,We can apply the same pattern above here to git rid of all these if else statements.,1,3141618,2025-06-05T03:58:12+00:00,3141618
+Hatch1fy/hatch-elixir,4826,Duplicating Chatbots & Commands,3141618,review,2127367329,,https://github.com/Hatch1fy/hatch-elixir/pull/4826#discussion_r2127367329,2025-06-04T20:15:48+00:00,2025-06-04T20:15:48+00:00,tapickell,With these if/else blocks wrapping case statements we should be able to find a cleaner way to reveal the intent of the code.,1,3141618,2025-06-05T03:58:12+00:00,3141618
+Hatch1fy/hatch-elixir,4838,INS-2285: check for nil value in sandbox messages,t-meredith,review,2128917885,,https://github.com/Hatch1fy/hatch-elixir/pull/4838#discussion_r2128917885,2025-06-05T13:53:23+00:00,2025-06-05T13:53:24+00:00,tapickell,"```suggestion
+    Logger.info(""#{__MODULE__}.call/3 w/chatbot_id, params: #{inspect(build_params(params))}"")
+```",2,t-meredith,2025-06-05T14:01:49+00:00,t-meredith
+Hatch1fy/hatch-elixir,4838,INS-2285: check for nil value in sandbox messages,t-meredith,review,2128918932,,https://github.com/Hatch1fy/hatch-elixir/pull/4838#discussion_r2128918932,2025-06-05T13:53:47+00:00,2025-06-05T13:53:48+00:00,tapickell,"```suggestion
+    Logger.info(""#{__MODULE__}.call/3 w/conversation params: #{inspect(build_params(params))}"")
+```",2,t-meredith,2025-06-05T14:01:49+00:00,t-meredith
+Hatch1fy/hatch-elixir,4838,INS-2285: check for nil value in sandbox messages,t-meredith,review,2128989669,2128917885,https://github.com/Hatch1fy/hatch-elixir/pull/4838#discussion_r2128989669,2025-06-05T14:24:25+00:00,2025-06-05T14:24:25+00:00,tapickell,"Ok cool, if you ever want to keep a logger line in the code for checking datadog
+this format is super helpful to find this output in the logs.",0,,,
+Hatch1fy/hatch-elixir,4845,INS-2276 Essential info in convo complete webhook,bhatch1234,review,2142920700,,https://github.com/Hatch1fy/hatch-elixir/pull/4845#discussion_r2142920700,2025-06-12T14:26:33+00:00,2025-06-12T14:26:34+00:00,tapickell,"I feel like this can be it's own module instead of a helper.
+I think of helper modules as little shared bits of functionality that we don't get in the std lib.
+Having a fetch_* function feels like we are talking about a resource.
+
+I think this could be something like
+`Hatch.Automations.Assistant.Contact.Opportunity`",1,bhatch1234,2025-06-12T17:46:42+00:00,bhatch1234
+Hatch1fy/hatch-elixir,4845,INS-2276 Essential info in convo complete webhook,bhatch1234,review,2142923806,2142920700,https://github.com/Hatch1fy/hatch-elixir/pull/4845#discussion_r2142923806,2025-06-12T14:28:00+00:00,2025-06-12T14:28:01+00:00,tapickell,"NonBlocking just something to consider.
+I know there is not an pre-existing place under our automations assistant domain for something like this to just drop right into.",1,bhatch1234,2025-06-12T17:46:42+00:00,bhatch1234
+Hatch1fy/hatch-elixir,4901,Kb/chore update scheduling telemetry include bookings,kcbar,review,2159493595,,https://github.com/Hatch1fy/hatch-elixir/pull/4901#discussion_r2159493595,2025-06-20T18:29:18+00:00,2025-06-20T18:29:19+00:00,tapickell,"```suggestion
+    integration_type = case appointment.metadata do
+      %Schemas.Appointment.Metadata{type: type} -> ""#{type}""
+      nil -> ""unknown""
+    end
+    :telemetry.execute(
+      [:hatch_elixir, :assistant, :appointment, :status_updated],
+      %{count: 1},
+      %{
+        source: appointment.source || ""unknown"",
+        status: to_string(status || ""unknown""),
+        integration_type: integration_type
+```",1,kcbar,2025-06-20T20:44:01+00:00,kcbar
+Hatch1fy/hatch-elixir,4901,Kb/chore update scheduling telemetry include bookings,kcbar,review,2159494195,2159493595,https://github.com/Hatch1fy/hatch-elixir/pull/4901#discussion_r2159494195,2025-06-20T18:29:52+00:00,2025-06-20T18:29:52+00:00,tapickell,"This will resolve the Access error
+
+     ** (UndefinedFunctionError) function Hatch.Automations.Assistant.Schemas.Appointment.fetch/2 is undefined (Hatch.Automations.Assistant.Schemas.Appointment does not implement the Access behaviour
+",1,kcbar,2025-06-20T20:44:01+00:00,kcbar
+Hatch1fy/hatch-elixir,4901,Kb/chore update scheduling telemetry include bookings,kcbar,review,2161536533,,https://github.com/Hatch1fy/hatch-elixir/pull/4901#discussion_r2161536533,2025-06-23T12:45:04+00:00,2025-06-23T12:46:08+00:00,tapickell,"```suggestion
+
+```",0,,,
+Hatch1fy/hatch-elixir,4901,Kb/chore update scheduling telemetry include bookings,kcbar,review,2161537152,2161536533,https://github.com/Hatch1fy/hatch-elixir/pull/4901#discussion_r2161537152,2025-06-23T12:45:23+00:00,2025-06-23T12:46:08+00:00,tapickell,Only the fall through case is needed here.,0,,,
+Hatch1fy/hatch-elixir,4971,COMMS-757 Add support for external phone number in transfer command,harisjlatif,review,2193429357,,https://github.com/Hatch1fy/hatch-elixir/pull/4971#discussion_r2193429357,2025-07-08T20:56:42+00:00,2025-07-08T20:56:42+00:00,tapickell,"```suggestion
+      _target_workspace =
+```",0,,,
+Hatch1fy/hatch-elixir,5225,[AICX-2621][AICX-2622] Create template-based chatbot creation logic,3141618,review,2305130760,,https://github.com/Hatch1fy/hatch-elixir/pull/5225#discussion_r2305130760,2025-08-27T19:37:57+00:00,2025-08-27T19:37:57+00:00,tapickell,What do you think about Enum.reject instead of an Enum.filter with a not?,1,3141618,2025-08-27T21:37:21+00:00,3141618
+Hatch1fy/hatch-elixir,5225,[AICX-2621][AICX-2622] Create template-based chatbot creation logic,3141618,review,2305250715,,https://github.com/Hatch1fy/hatch-elixir/pull/5225#discussion_r2305250715,2025-08-27T20:39:40+00:00,2025-08-27T20:39:40+00:00,tapickell,Are we keeping the 200 around for some reason?,1,3141618,2025-08-27T21:37:21+00:00,3141618
+Hatch1fy/hatch-elixir,5225,[AICX-2621][AICX-2622] Create template-based chatbot creation logic,3141618,review,2305255772,,https://github.com/Hatch1fy/hatch-elixir/pull/5225#discussion_r2305255772,2025-08-27T20:42:54+00:00,2025-08-27T20:42:55+00:00,tapickell,"Is there follow-up work for this?
+Will this make anything weird since it had been required for a long time now?",1,3141618,2025-08-27T21:37:21+00:00,3141618
+Hatch1fy/hatch-elixir,5225,[AICX-2621][AICX-2622] Create template-based chatbot creation logic,3141618,review,2305265442,,https://github.com/Hatch1fy/hatch-elixir/pull/5225#discussion_r2305265442,2025-08-27T20:49:39+00:00,2025-08-27T20:49:39+00:00,tapickell,Repo.transaction deprecation: Use Repo.transact instead of Repo.transaction ,1,3141618,2025-08-27T21:37:21+00:00,3141618
+Hatch1fy/hatch-elixir,5247,AIPLAT-136: Conversation Data Schema Enhancement for Masked Leads,MelizzaP,review,2311055658,,https://github.com/Hatch1fy/hatch-elixir/pull/5247#discussion_r2311055658,2025-08-29T19:57:51+00:00,2025-08-29T19:57:51+00:00,tapickell,Should this be in the with since it is not returning a tuple to pattern match on?,1,MelizzaP,2025-09-02T13:39:24+00:00,MelizzaP
+Hatch1fy/hatch-elixir,5251,feat(AIPLAT-126): changed function result to use llmerror schema,cphillipshatch,review,2311181725,,https://github.com/Hatch1fy/hatch-elixir/pull/5251#discussion_r2311181725,2025-08-29T20:38:16+00:00,2025-08-29T20:38:16+00:00,tapickell,"We should add a spec to this function head to call out the the possible returns it has. It would make it more clear to the reader.
+
+```
+@spec run(
+  Chatbot.t(),
+  Conversation.t(),
+  %{required(String.t()) => any()}
+) :: {:ok, %FunctionResult()} | {:error, ???}
+```",19,MelizzaP;cphillipshatch;cursor[bot];dkarten,2025-09-03T15:43:39+00:00,cphillipshatch
+Hatch1fy/hatch-elixir,5281,AIPLAT-127 use proquint spec id add and backfill,dkarten,review,2325033265,,https://github.com/Hatch1fy/hatch-elixir/pull/5281#discussion_r2325033265,2025-09-05T13:00:49+00:00,2025-09-05T13:00:49+00:00,tapickell,"Is there any reason to do this query twice?
+Could we execute the query and get the `select: {fs.id, fs.function_args}`
+pair back and pass them to the function?",15,cursor[bot];dkarten;kdabiedeen,2025-09-05T13:01:04+00:00,dkarten
+Hatch1fy/hatch-elixir,5281,AIPLAT-127 use proquint spec id add and backfill,dkarten,review,2325057410,,https://github.com/Hatch1fy/hatch-elixir/pull/5281#discussion_r2325057410,2025-09-05T13:08:26+00:00,2025-09-05T13:08:26+00:00,tapickell,Can we just use `|> Map.from_struct()` here instead of the encode/decode dance?,14,cursor[bot];dkarten;kdabiedeen,2025-09-05T13:16:59+00:00,dkarten
+Hatch1fy/hatch-elixir,5281,AIPLAT-127 use proquint spec id add and backfill,dkarten,review,2325092648,,https://github.com/Hatch1fy/hatch-elixir/pull/5281#discussion_r2325092648,2025-09-05T13:23:14+00:00,2025-09-05T13:23:14+00:00,tapickell,Nice work on this.,13,cursor[bot];dkarten;kdabiedeen,2025-09-05T13:39:57+00:00,dkarten
+Hatch1fy/hatch-elixir,5293,[AIPLAT-155] Fix Casing when saving contact params to HatchServer,MelizzaP,review,2334343804,,https://github.com/Hatch1fy/hatch-elixir/pull/5293#discussion_r2334343804,2025-09-09T17:45:45+00:00,2025-09-09T17:45:45+00:00,tapickell,"We have a lib called Inflex in the mix that will do this.
+`{:inflex, ""~> 2.1""},`
+
+```
+iex> Inflex.camelize(""first_name"", :lower)
+""firstName""
+```
+
+That being said this is a nice implementation of a camelize which is a pretty simple bit of functionality. I am good either way.
+
+Here is the implementation in the lib if you wanted to see diff, only real diff is the regex is a bit more robust, but probably not needed for your usecase.
+https://github.com/nurugger07/inflex/blob/924ccb75a306d56044bcbb89d3e5ecb7825ab153/lib/inflex/camelize.ex#L6
+",2,MelizzaP;cursor[bot],2025-09-09T17:49:02+00:00,MelizzaP
+Hatch1fy/hatch-elixir,5281,AIPLAT-127 use proquint spec id add and backfill,dkarten,review,2336811659,2325033265,https://github.com/Hatch1fy/hatch-elixir/pull/5281#discussion_r2336811659,2025-09-10T13:41:40+00:00,2025-09-10T13:41:40+00:00,tapickell,This is fine.,1,cursor[bot],2025-09-11T14:54:43+00:00,cursor[bot]
+Hatch1fy/hatch-elixir,5383,[AIPLAT-179] Unmask Extraction Fixes,MelizzaP,review,2391452071,,https://github.com/Hatch1fy/hatch-elixir/pull/5383#discussion_r2391452071,2025-09-30T13:25:06+00:00,2025-09-30T13:25:06+00:00,tapickell,Nice work updating the existing tests to be more realistic and exercise the changes.,0,,,
+Hatch1fy/hatch-elixir,5378,[AI-2979] Telemetry additions,3141618,review,2391513218,2389272904,https://github.com/Hatch1fy/hatch-elixir/pull/5378#discussion_r2391513218,2025-09-30T13:37:56+00:00,2025-09-30T13:37:57+00:00,tapickell,"@3141618 I agree with this, simple fix to rename some counters.",0,,,
+Hatch1fy/hatch-elixir,5355,[AIPLAT-156] Update Customer Lookup,kdabiedeen,review,2391535805,,https://github.com/Hatch1fy/hatch-elixir/pull/5355#discussion_r2391535805,2025-09-30T13:43:05+00:00,2025-09-30T13:43:05+00:00,tapickell,"Good documentation, thank you for adding this.",0,,,
